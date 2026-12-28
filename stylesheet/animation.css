@@ -1,0 +1,131 @@
+/* анимации — чистый CSS, без JavaScript */
+
+/* --- сцена 1: лес --- */
+.aLight { animation: aBreathe ease-in-out infinite; }
+@keyframes aBreathe {
+  0%, 100% { opacity: 0.72; }
+  50% { opacity: 1; }
+}
+.aFogA { animation: aDriftA ease-in-out infinite alternate; }
+@keyframes aDriftA {
+  from { transform: translateX(-70px); }
+  to { transform: translateX(70px); }
+}
+.aFogB { animation: aDriftB ease-in-out infinite alternate; }
+@keyframes aDriftB {
+  from { transform: translateX(45px); }
+  to { transform: translateX(-45px); }
+}
+.aWalk { animation: aWalk 55s linear infinite; }
+@keyframes aWalk {
+  0% { transform: translateX(0); opacity: 0; }
+  7% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(170px); opacity: 0; }
+}
+.pt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aLeaf linear infinite;
+}
+@keyframes aLeaf {
+  0% { transform: translate(0, -60px) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.75; }
+  85% { opacity: 0.55; }
+  100% { transform: translate(-140px, 1250px) rotate(300deg); opacity: 0; }
+}
+
+/* параллакс деревьев: передние вправо, задние влево */
+.fgTrees { animation: fgTreesK 32s ease-in-out infinite alternate; }
+@keyframes fgTreesK {
+  from { transform: translateX(0px); }
+  to { transform: translateX(130px); }
+}
+.bgTrees { animation: bgTreesK 38s ease-in-out infinite alternate; }
+@keyframes bgTreesK {
+  from { transform: translateX(0px); }
+  to { transform: translateX(-130px); }
+}
+
+/* --- сцена 2: фигуры и свет --- */
+.aGlow { animation: aGlow 8s ease-in-out infinite; }
+@keyframes aGlow {
+  0%, 100% { opacity: 0.84; }
+  45% { opacity: 1; }
+  62% { opacity: 0.9; }
+}
+.pts-mote .pt { animation-name: aMote; }
+@keyframes aMote {
+  0% { transform: translate(0, 60px); opacity: 0; }
+  15% { opacity: 0.6; }
+  80% { opacity: 0.45; }
+  100% { transform: translate(50px, -300px); opacity: 0; }
+}
+
+/* переходы при клике по фигурам (0.5 с у фона) */
+.s4bg, .pts-mote { transition: opacity 0.5s ease; }
+.scene-figures { transition: background-color 0.5s ease; }
+.scene-figures:has(.ftog:checked) { background-color: #3D3D3D; }
+
+.ftog:checked ~ svg .s4bg { opacity: 0; pointer-events: none; }
+.ftog:checked ~ svg .pts-mote { opacity: 0; }
+.ftog:checked ~ svg .person { opacity: 0; }
+.scene-figures:has(.ftog:checked) .ftog:not(:checked) { pointer-events: none; }
+
+@keyframes pFadeInMove { from { opacity: 0; transform: translate(0px, 0px); } }
+@keyframes plqAppear { from { opacity: 0; transform: translateY(14px); } }
+
+/* выбран человек 0 */
+#pf0:checked { pointer-events: auto !important; }
+#pf0:checked ~ svg .person.p0 { opacity: 1; transform: translate(372.5px, -249.5px); animation: pFadeInMove 0.7s ease-out; }
+.scene-figures:has(#pf0:checked) .plq0 { opacity: 1; visibility: visible; transform: none; animation: plqAppear 0.5s ease-out 0.15s both; }
+
+/* выбран человек 1 */
+#pf1:checked { pointer-events: auto !important; }
+#pf1:checked ~ svg .person.p1 { opacity: 1; transform: translate(-60px, -174.5px); animation: pFadeInMove 0.7s ease-out; }
+.scene-figures:has(#pf1:checked) .plq1 { opacity: 1; visibility: visible; transform: none; animation: plqAppear 0.5s ease-out 0.15s both; }
+
+/* выбран человек 2 */
+#pf2:checked { pointer-events: auto !important; }
+#pf2:checked ~ svg .person.p2 { opacity: 1; transform: translate(-488.5px, -265px); animation: pFadeInMove 0.7s ease-out; }
+.scene-figures:has(#pf2:checked) .plq2 { opacity: 1; visibility: visible; transform: none; animation: plqAppear 0.5s ease-out 0.15s both; }
+
+/* выбран человек 3 */
+#pf3:checked { pointer-events: auto !important; }
+#pf3:checked ~ svg .person.p3 { opacity: 1; transform: translate(-855.5px, -118.5px); animation: pFadeInMove 0.7s ease-out; }
+.scene-figures:has(#pf3:checked) .plq3 { opacity: 1; visibility: visible; transform: none; animation: plqAppear 0.5s ease-out 0.15s both; }
+
+.person { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 0.45s ease, opacity 0.4s ease; }
+
+@media (hover: hover) {
+.scene-figures:not(:has(.ftog:checked)) #pf0:hover ~ svg .person.p0 { transform: translateY(-14px) scale(1.06); opacity: 1; }
+.scene-figures:not(:has(.ftog:checked)) #pf1:hover ~ svg .person.p1 { transform: translateY(-14px) scale(1.06); opacity: 1; }
+.scene-figures:not(:has(.ftog:checked)) #pf2:hover ~ svg .person.p2 { transform: translateY(-14px) scale(1.06); opacity: 1; }
+.scene-figures:not(:has(.ftog:checked)) #pf3:hover ~ svg .person.p3 { transform: translateY(-14px) scale(1.06); opacity: 1; }
+.scene-figures:not(:has(.ftog:checked)) #pf0:hover ~ svg .person:not(.p0) { transform: translateY(6px) scale(0.95); opacity: 0.85; }
+.scene-figures:not(:has(.ftog:checked)) #pf1:hover ~ svg .person:not(.p1) { transform: translateY(6px) scale(0.95); opacity: 0.85; }
+.scene-figures:not(:has(.ftog:checked)) #pf2:hover ~ svg .person:not(.p2) { transform: translateY(6px) scale(0.95); opacity: 0.85; }
+.scene-figures:not(:has(.ftog:checked)) #pf3:hover ~ svg .person:not(.p3) { transform: translateY(6px) scale(0.95); opacity: 0.85; }
+}
+
+/* позиции зон клика в выбранном состоянии (лежат вне inline-стилей) */
+#pf0:checked { left:30.92% !important; top:22.46% !important; width:13.15% !important; height:55.08% !important; z-index:5 !important; }
+#pf1:checked { left:32.63% !important; top:25.79% !important; width:9.74% !important; height:48.42% !important; z-index:5 !important; }
+#pf2:checked { left:30.78% !important; top:21.55% !important; width:13.45% !important; height:56.91% !important; z-index:5 !important; }
+#pf3:checked { left:32.67% !important; top:25.18% !important; width:9.65% !important; height:49.64% !important; z-index:5 !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .aLight, .aFogA, .aFogB, .aWalk, .aGlow, .pt, .fgTrees, .bgTrees, .person, .plq { animation: none !important; }
+  .s4bg, .pts-mote, .scene-figures { transition: none !important; }
+}
+
+/* на телефоне в выбранном виде фигура целиком в верхней части, над плашкой */
+@media (max-width: 820px) {
+  .scene-figures:has(.ftog:checked) .figStage {
+    height: 46%;
+    width: auto;
+    top: 4%;
+    left: 50%;
+    transform: translateX(-37.5%);
+  }
+}
