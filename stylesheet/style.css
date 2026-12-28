@@ -1,0 +1,121 @@
+/* базовые стили страницы */
+html, body { background: #000; }
+.site { width: 100%; }
+.scene { width: 100%; position: relative; overflow: hidden; background: #000; }
+
+/* скрытый контейнер общих SVG-определений (градиенты, фильтры, маски, клипы) */
+.svgdefs {
+  position: absolute;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* --- первая сцена: лес, собранная из div-слоёв --- */
+.forestStage { position: relative; width: 100%; aspect-ratio: 3 / 2; }
+.forest-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.forest-layer svg { display: block; width: 100%; height: 100%; }
+
+/* --- вторая сцена: фигуры и свет в отдельных div-слоях --- */
+/* обёртка сцены 2 с пропорциями viewBox: зоны клика всегда совпадают с фигурами */
+.figStage { position: relative; width: 100%; aspect-ratio: 3 / 2; container-type: inline-size; }
+.s4-layer { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.s4-layer svg { display: block; width: 100%; height: 100%; }
+.bg-slot { z-index: 0; }
+.person-slot { z-index: 1; }
+.motes-slot { z-index: 2; }
+
+.scene-figures { position: relative; background: #000; }
+
+/* чекбоксы-зоны клика поверх фигур */
+.ftog {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  opacity: 1;
+}
+.ftog:focus { outline: none; }
+
+/* плашки с текстом о фигурах (HTML div, скрыты по умолчанию, шрифт из fonts/) */
+.plq {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 28%;
+  width: 41%;
+  padding: 2.4cqw 2.8cqw;
+  background: rgba(10, 10, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #ededed;
+  font-family: 'PlaqueSerif', Georgia, 'Times New Roman', serif;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.plq-sub { font-size: 1.15cqw; letter-spacing: 0.16em; text-transform: uppercase; color: #9a9a9a; margin-bottom: 0.8cqw; }
+.plq-title { font-size: 3.1cqw; line-height: 1.15; margin-bottom: 1.2cqw; font-weight: bold; }
+.plq-text { font-size: 1.45cqw; line-height: 1.55; color: #cfcfcf; }
+.plq-hint { margin-top: 1.6cqw; font-size: 1.05cqw; color: #7d7d7d; }
+
+/* планшеты: плашка чуть крупнее */
+@media (max-width: 1100px) {
+  .plq-title { font-size: 3.4cqw; }
+  .plq-text { font-size: 1.7cqw; }
+}
+
+/* телефоны и узкие планшеты */
+@media (max-width: 820px) {
+  /* первая сцена: div-сцена заполняет высоту, центрируется (обрезка краёв как cover) */
+  .scene-forest { height: 74vh; }
+  .forestStage {
+    position: absolute;
+    height: 74vh;
+    width: 111vh;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* вторая сцена в обычном виде: кадр по центру */
+  .scene-figures { height: 88vh; }
+  .figStage {
+    position: absolute;
+    height: 46%;
+    width: auto;
+    aspect-ratio: 3 / 2;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    container-type: inline-size;
+  }
+
+  /* плашка на телефоне внизу кадра, крупная */
+  .plq {
+    left: 4%;
+    width: 92%;
+    top: auto;
+    bottom: 3%;
+    padding: 12px 15px;
+  }
+  .plq-sub { font-size: 10px; margin-bottom: 4px; }
+  .plq-title { font-size: 21px; margin-bottom: 6px; }
+  .plq-text { font-size: 13px; line-height: 1.45; }
+  .plq-hint { font-size: 10px; margin-top: 7px; }
+}
+
+/* планшеты (601–820 px): кадр повыше, все четверо в кадре */
+@media (min-width: 601px) and (max-width: 820px) {
+  .figStage { height: 68%; }
+}
+
+/* телефон и узкий планшет: в выбранном виде тень (отражение) под фигурой не обрезается по низу viewBox */
+@media (max-width: 820px) {
+  .scene-figures:has(.ftog:checked) .person-slot svg { overflow: visible; }
+  .scene-figures:has(.ftog:checked) .person-slot svg > g { clip-path: none; }
+}
